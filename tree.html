@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Wish Tree 🎄</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <span class="who" id="who"></span>
+    <span class="row" style="margin:0">
+      <a class="btn small" id="btn-admin" href="admin.html" hidden>All wishes 🔑</a>
+      <a class="btn small" id="btn-make" href="index.html" hidden>Make your wish ⭐</a>
+      <button class="btn small ghost" id="btn-signout" type="button">Sign out</button>
+    </span>
+  </header>
+
+  <section class="tree-wrap">
+    <h1>The Wish Tree</h1>
+    <p class="tree-count" id="count">Loading ornaments…</p>
+    <div class="tree-stage">
+      <canvas id="tree-canvas" aria-hidden="true"></canvas>
+      <svg class="tree" id="tree" viewBox="0 0 600 760" role="img" aria-label="Christmas tree with wish ornaments"></svg>
+    </div>
+    <p class="hint">Tap an ornament. Only your own wish opens — the rest are sealed for Santa 🎁</p>
+  </section>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <script type="module" src="js/snow.js"></script>
+  <script type="module" src="js/tree.js"></script>
+</body>
+</html>

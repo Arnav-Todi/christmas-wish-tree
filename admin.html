@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>All Wishes 🔑</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔑</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="btn small ghost" href="tree.html">← Back to tree</a>
+    <button class="btn small ghost" id="btn-signout" type="button">Sign out</button>
+  </header>
+  <section class="tree-wrap">
+    <h1>Santa's List 🔑</h1>
+    <p class="tree-count" id="count">Loading…</p>
+  </section>
+  <div class="admin-list" id="list"></div>
+
+  <script type="module" src="js/snow.js"></script>
+  <script type="module">
+    import { api, showDemoBanner, escapeHtml } from "./js/data.js";
+    const $ = (id) => document.getElementById(id);
+    showDemoBanner();
+
+    $("btn-signout").onclick = async () => { await api.signOut(); location.href = "index.html"; };
+
+    (async () => {
+      const user = await api.getUser();
+      if (!user) return location.replace("index.html");
+      // The page only hides itself here; the database refuses to send wishes to non-admins anyway.
+      if (!(await api.isAdmin())) { $("count").textContent = "This page is only for the tree's owner 🎅"; return; }
+      render(await api.getTree());
+    })().catch((e) => { $("count").textContent = "Error: " + e.message; });
+
+    function render(items) {
+      items = [...items].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      $("count").textContent = `${items.length} wish${items.length === 1 ? "" : "es"}, newest first`;
+      $("list").innerHTML = items.map((o) => `
+        <div class="admin-item">
+          <div class="meta">
+            <span class="name">${escapeHtml(o.name)}</span>
+            <span class="time">${new Date(o.created_at).toLocaleString()}</span>
+            <div class="text">${escapeHtml(o.wish)}</div>
+          </div>
+          <button type="button" data-id="${escapeHtml(o.ornament_id)}" data-name="${escapeHtml(o.name)}">Remove</button>
+        </div>`).join("");
+    }
+
+    $("list").addEventListener("click", async (e) => {
+      const b = e.target.closest("button[data-id]");
+      if (!b) return;
+      if (!confirm(`Remove ${b.dataset.name}'s wish from the tree? This can't be undone.`)) return;
+      b.disabled = true;
+      try { await api.deleteWish(b.dataset.id); render(await api.getTree()); }
+      catch (err) { alert(err.message); b.disabled = false; }
+    });
+  </script>
+</body>
+</html>
