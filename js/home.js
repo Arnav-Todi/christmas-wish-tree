@@ -1,4 +1,5 @@
 import { api, editTimeLeft, showDemoBanner, WishError } from "./data.js";
+import { IN_APP, showOpenInBrowser } from "./inapp.js";
 
 const $ = (id) => document.getElementById(id);
 const show = (id) => {
@@ -30,6 +31,7 @@ async function init() {
 
 // 1. Sign in
 $("btn-signin").onclick = async (e) => {
+  if (IN_APP) { showOpenInBrowser(); return; }
   e.currentTarget.disabled = true;
   try { await api.signIn(); } catch (err) { e.currentTarget.disabled = false; alert(err.message); }
 };
