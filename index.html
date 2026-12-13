@@ -43,14 +43,24 @@
           <use href="#arm" transform="rotate(180 50 50)"/><use href="#arm" transform="rotate(240 50 50)"/><use href="#arm" transform="rotate(300 50 50)"/>
           <circle cx="50" cy="50" r="5" fill="currentColor"/>
         </svg>
+        <div class="envelope" id="envelope">
+          <div class="env-back"></div>
+          <div class="env-paper"><span>Merry Christmas</span></div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <button class="env-seal" id="env-seal" type="button" aria-label="Break the seal and open your letter"><span id="seal-initial">A</span></button>
+        </div>
+        <p class="env-hint" id="env-hint">Tap the seal to open ✨</p>
+
         <article class="letter" id="letter">
           <span class="stamp" aria-hidden="true">🎅</span>
-          <div class="dear line" style="animation-delay:.6s">Dear <span id="letter-name"></span>,</div>
-          <p class="line" style="animation-delay:1.1s">Merry Christmas! 🎄 The elves told me you've been wonderful this year, and I wanted you to know how glad we are that you're here.</p>
-          <p class="line" style="animation-delay:1.7s">May your days be full of warm cocoa, twinkling lights and people who make you smile.</p>
-          <p class="line" style="animation-delay:2.3s">Before you go — close your eyes, think of one wish, and hang it on our Christmas tree. ✨</p>
-          <div class="sign line" style="animation-delay:2.9s">With love, Arnav</div>
-          <div class="line" style="animation-delay:3.4s; text-align:center"><button class="btn" id="btn-to-wish" type="button">Make a wish ⭐</button></div>
+          <div class="dear ink">Dear <span id="letter-name"></span>,</div>
+          <p class="ink">Merry Christmas! 🎄 The elves told me you've been wonderful this year, and I wanted you to know how glad we are that you're here.</p>
+          <p class="ink">May your days be full of warm cocoa, twinkling lights and people who make you smile.</p>
+          <p class="ink">Before you go, close your eyes, think of one wish, and hang it on our Christmas tree. ✨</p>
+          <div class="sign ink">With love, Arnav</div>
+          <div class="letter-cta" id="letter-cta"><button class="btn" id="btn-to-wish" type="button">Make a wish ⭐</button></div>
+          <p class="hint skip-hint" id="skip-hint">Tap the letter to skip ahead</p>
         </article>
       </div>
     </section>
@@ -84,7 +94,9 @@
     </section>
   </main>
 
+  <script type="module" src="js/scene.js"></script>
   <script type="module" src="js/snow.js"></script>
+  <script type="module" src="js/music.js"></script>
   <script type="module" src="js/home.js"></script>
 </body>
 </html>

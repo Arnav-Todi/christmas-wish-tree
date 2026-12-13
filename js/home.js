@@ -34,19 +34,66 @@ $("btn-signin").onclick = async (e) => {
   try { await api.signIn(); } catch (err) { e.currentTarget.disabled = false; alert(err.message); }
 };
 
-// 2. Name → letter
+// 2. Name → snowflake → envelope → letter
 $("form-name").onsubmit = (e) => {
   e.preventDefault();
   userName = $("in-name").value.trim();
   if (!userName) return;
   $("letter-name").textContent = userName;
+  $("seal-initial").textContent = userName[0].toUpperCase();
   show("s-letter");
-  const flake = $("flake"), letter = $("letter");
+  const flake = $("flake"), env = $("envelope"), letter = $("letter");
   flake.classList.remove("out"); flake.style.display = "";
-  letter.classList.remove("show");
+  env.className = "envelope"; letter.classList.remove("show"); $("env-hint").classList.remove("show");
   setTimeout(() => flake.classList.add("out"), 1700);
-  setTimeout(() => { flake.style.display = "none"; letter.classList.add("show"); }, 2250);
+  setTimeout(() => {
+    flake.style.display = "none";
+    env.classList.add("show");
+    $("env-hint").classList.add("show");
+  }, 2250);
 };
+
+$("env-seal").onclick = () => {
+  const env = $("envelope");
+  env.classList.add("opened");
+  $("env-hint").classList.remove("show");
+  setTimeout(() => env.classList.add("gone"), 1500);
+  setTimeout(() => {
+    env.className = "envelope";
+    $("letter").classList.add("show");
+    writeLetter();
+  }, 2150);
+};
+
+// Handwriting effect: letters appear one by one, as if written in ink.
+let writing = null;
+function writeLetter() {
+  const blocks = [...document.querySelectorAll("#letter .ink")];
+  const chars = [];
+  for (const b of blocks) {
+    if (!b.dataset.text) b.dataset.text = b.textContent;
+    b.textContent = "";
+    for (const ch of b.dataset.text) {
+      const s = document.createElement("span");
+      s.className = "ch"; s.textContent = ch;
+      b.appendChild(s); chars.push(s);
+    }
+  }
+  $("letter-cta").classList.remove("show");
+  $("skip-hint").style.display = "";
+  let i = 0;
+  const finish = () => {
+    clearInterval(writing); writing = null;
+    chars.forEach((c) => c.classList.add("on"));
+    $("letter-cta").classList.add("show");
+    $("skip-hint").style.display = "none";
+  };
+  writing = setInterval(() => {
+    for (let k = 0; k < 2 && i < chars.length; k++) chars[i++].classList.add("on");
+    if (i >= chars.length) finish();
+  }, 32);
+  $("letter").onclick = (e) => { if (writing && !e.target.closest("button")) finish(); };
+}
 
 // 3. Letter → wish
 $("btn-to-wish").onclick = () => { show("s-wish"); $("in-wish").focus(); };
@@ -64,7 +111,7 @@ $("form-wish").onsubmit = async (e) => {
     const star = document.createElement("div");
     star.className = "fly-star"; star.textContent = "⭐";
     document.body.appendChild(star);
-    setTimeout(() => (location.href = "tree.html"), 1700);
+    setTimeout(() => (location.href = "tree.html?new=1"), 1400);
   } catch (err) {
     btn.disabled = false;
     if (err instanceof WishError && err.code === "exists") { location.href = "tree.html"; return; }

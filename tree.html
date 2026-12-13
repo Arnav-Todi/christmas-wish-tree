@@ -6,32 +6,38 @@
   <title>The Wish Tree 🎄</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="modulepreload" href="vendor/three/three.module.min.js" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
 </head>
-<body>
+<body class="tree-page">
   <header class="topbar">
     <span class="who" id="who"></span>
     <span class="row" style="margin:0">
+      <button class="btn small" id="btn-mine" type="button" hidden>⭐ My wish</button>
       <a class="btn small" id="btn-admin" href="admin.html" hidden>All wishes 🔑</a>
       <a class="btn small" id="btn-make" href="index.html" hidden>Make your wish ⭐</a>
       <button class="btn small ghost" id="btn-signout" type="button">Sign out</button>
     </span>
   </header>
 
-  <section class="tree-wrap">
+  <section class="tree-head">
     <h1>The Wish Tree</h1>
     <p class="tree-count" id="count">Loading ornaments…</p>
-    <div class="tree-stage">
-      <canvas id="tree-canvas" aria-hidden="true"></canvas>
-      <svg class="tree" id="tree" viewBox="0 0 600 760" role="img" aria-label="Christmas tree with wish ornaments"></svg>
-    </div>
-    <p class="hint">Tap an ornament. Only your own wish opens — the rest are sealed for Santa 🎁</p>
   </section>
+
+  <div id="stage" aria-label="Christmas tree with wish ornaments. Drag to spin, tap an ornament to open it."></div>
+  <div class="fallback-list" id="fallback" hidden></div>
+
+  <p class="tree-hint" id="hint">Drag to spin the tree · tap an ornament</p>
 
   <div class="modal" id="modal" role="dialog" aria-modal="true">
     <div class="modal-card" id="modal-card"></div>
   </div>
 
   <script type="module" src="js/snow.js"></script>
+  <script type="module" src="js/music.js"></script>
   <script type="module" src="js/tree.js"></script>
 </body>
 </html>
